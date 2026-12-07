@@ -100,7 +100,7 @@ namespace SudeLoginBackend.Controllers
                 return NotFound(new { mesaj = "Kullanıcı bulunamadı." });
 
             }
-            return Ok(kullanici);
+            return Ok(ToDto(kullanici));
         }
 
 		[Authorize]
@@ -114,9 +114,19 @@ namespace SudeLoginBackend.Controllers
 			var kullanici = _context.Kullanicilar.FirstOrDefault(k => k.KullaniciId == id);
 			if (kullanici == null) return NotFound();
 
-			return Ok(kullanici);
+			return Ok(ToDto(kullanici));
 		}
 
-
+    // Kullanıcı bilgisini şifre OLMADAN döndürür
+private static object ToDto(Kullanici k) => new
+{
+    k.KullaniciId,
+    k.KullaniciName,
+    k.KullaniciEmail,
+    k.KullaniciRol,
+    k.OlusturmaTarihi,
+    k.GuncellenmeTarihi,
+    k.AktifMi
+};
 	}
 }
