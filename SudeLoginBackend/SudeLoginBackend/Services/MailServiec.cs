@@ -8,8 +8,8 @@ namespace SudeLoginBackend.Services
     {
         private readonly string _smtpServer = "smtp.gmail.com";
         private readonly int _smtpPort = 587;
-        private readonly string _smtpUser = "sudefidan2004@gmail.com"; 
-        private readonly string _smtpPass = "nlqmohzdjdkjxehk"; 
+        private readonly string _smtpUser = Environment.GetEnvironmentVariable("SMTP_USER") ?? "";
+        private readonly string _smtpPass = Environment.GetEnvironmentVariable("SMTP_PASS") ?? ""; 
 
         public async Task<bool> SendEmailAsync(string toEmail, string subject, string body)
         {
