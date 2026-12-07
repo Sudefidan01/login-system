@@ -88,7 +88,8 @@ namespace SudeLoginBackend.Controllers
             });
         }
 
-        [HttpGet("{id}")]
+        [Authorize]
+		[HttpGet("{id}")]
         public IActionResult GetKullanici(int id)
         {
             var kullanici = _context.Kullanicilar.FirstOrDefault(k => k.KullaniciId == id);
